@@ -1,0 +1,6 @@
+# API キーなどの秘密情報
+.env
+
+# Python の仮想環境とキャッシュ
+.venv/
+__pycache__/
