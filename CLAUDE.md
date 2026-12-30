@@ -34,7 +34,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `contents`（Claude 版の `messages` にあたる）はアプリ側が持つ会話履歴。API は状態を持たないので、system プロンプト、ツール定義、履歴全体を毎回渡す
 - ループ: `generate_content` を呼び、`res.candidates[0].content`（role は `model`）をそのまま `contents` に追加する（思考の署名を保つため、作り直さない）。`res.function_calls` が空ならテキストを表示して終了。それ以外は各関数呼び出しをアプリが実行し、`types.Part.from_function_response` をまとめて 1 つの `user` の Content で返す
 - 最大ループ回数（現在 10）で暴走を止める
-- モデル: `gemini-3.8-flash`（無料枠あり。2026-12 時点で確認）。Google は Interactions API を新しい推奨にしているが、履歴を自分で持つ形を学ぶため `generate_content` を使う
+- モデル: `gemini-3.5-flash-lite`（無料枠あり。約 1.6 秒で応答）。`gemini-3.8-flash` は無料枠だと簡単な質問でも 1〜3 分以上待たされた（通信ではなくサーバーの応答待ち）ので使わない。Google は Interactions API を新しい推奨にしているが、履歴を自分で持つ形を学ぶため `generate_content` を使う
 
 ## 制約
 
