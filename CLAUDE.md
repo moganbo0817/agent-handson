@@ -10,6 +10,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 実行（PowerShell）: `.\.venv\Scripts\Activate.ps1` → `python stepN.py`
 
+## 最終的に作りたいもの
+
+日本で販売されているカフェイン入り飲料を探して登録していくエージェント。
+
+- 登録済みの飲料一覧を渡すと、まだ登録されていない飲料をインターネットで検索して見つけ、飲料名と 100ml あたりのカフェイン量（出典付き）を返す
+- 重複の防止は LLM 任せにせず、コードで登録済み一覧と突き合わせる（表記ゆれも考慮）。重複ならツール結果で選び直させる
+- カフェイン量は LLM の知識から作らせない。検索で見つけた出典の値を使う
+- Gemini 組み込みの Google 検索（grounding）は、このキーの無料枠では 429 になり使えなかった（2026-12-30 確認）。検索は自前のツールとして外部の検索 API を呼ぶ
+
 ## 進め方（ユーザーとの合意事項）
 
 - 一度に全部作らない。1 ステップずつ実装し、ユーザーが実行して確認してから次へ進む
@@ -22,7 +31,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   5. 関数を実行して結果を返し、最終回答を得る
   6. ループにして、毎回 `contents` を表示する（引き継ぎメモのサンプル相当）
   7. `search_docs` を `docs/` 内の md ファイルの単純なキーワード検索に置き換える
-  8. 回答ルールを `AGENT.md` に切り出し、`system` に渡す
+  8. （段階2の時点で前倒し済み）回答ルールは `AGENT.md` に置き、スクリプトから読み込んで `system_instruction` に渡す
   9. 質問と期待する答えのセット（最終的に 20 件ほど）をまとめて流して評価する
   10. 余力があれば `search_docs` を MCP サーバーとして切り出す
 - 後で TypeScript + AI SDK 版も検討している
