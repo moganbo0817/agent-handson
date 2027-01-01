@@ -9,6 +9,7 @@ client = genai.Client()  # キーは環境変数 GEMINI_API_KEY から読む
 
 # ルール（system instruction）は AGENT.md に置き、毎回読み込んでモデルに渡す
 RULE = Path(__file__).with_name("AGENT.md").read_text(encoding="utf-8")
+# RULE = RULE.split("<!-- 段階5から -->")[0]  # 段階5で足したルールを外して試すなら、この行の先頭の # を消す
 
 
 def search_web(query):

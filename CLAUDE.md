@@ -28,7 +28,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   2. ✅ ルールを `AGENT.md` に置き、読み込んで `system_instruction` に渡す
   3. ✅ 履歴（`contents`）をアプリが持ち、続けるかをユーザーが `y/n` で選ぶ
   4. ✅ ツール定義を渡し、依頼された関数を実行して結果を返す。ツールを求めなくなるまでループする（`MAX_TURNS` で上限）。`search_web` はまだ仮実装
-  5. `search_web` を本物のインターネット検索に置き換える（候補: Tavily、DuckDuckGo の `ddgs`）
+  5. ✅ `search_web` を Tavily（`tavily-python`）の検索に置き換える。`AGENT.md` の `<!-- 段階5から -->` 以降に出典と公式サイト優先のルールを足した。step2〜4 には、その部分を切り取って試すためのコメント行がある
   6. 登録済みの飲料一覧を渡し、重複をコードで確認して選び直させる
   7. 質問と期待する答えのセット（最終的に 20 件ほど）をまとめて流して評価する
   8. 余力があれば検索ツールを MCP サーバーとして切り出す
@@ -45,7 +45,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 制約
 
-- API キーは `.env` の `GEMINI_API_KEY` に置き、各スクリプトの先頭で `load_dotenv()` して読む（要 `python-dotenv`）。`.env` は `.gitignore` 済み。キーをコード、md、Git に書かない
+- API キーは `.env` の `GEMINI_API_KEY` と `TAVILY_API_KEY` に置き、各スクリプトの先頭で `load_dotenv()` して読む（要 `python-dotenv`）。`.env` は `.gitignore` 済み。キーをコード、md、Git に書かない
 - `docs/` には架空の規程だけを置き、実在の社内文書は入れない
 - ファイルを読むツールは、読める範囲をコードで `docs/` 内に限定する（パストラバーサルを防ぐ）。守る必要があることはプロンプトではなく権限やコードで守る
 - 無料枠では送った内容がサービス改善に使われうるので、架空のデータしか送らない
